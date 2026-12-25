@@ -31,7 +31,7 @@ namespace CountdownTop
         private const int MaxAlarmCycles = 30;
 
         private static readonly double[] ScaleLevels = { 0.75, 1.0, 1.25, 1.5, 2.0 };
-        private static readonly double[] OpacityLevels = { 1.0, 0.9, 0.8, 0.7, 0.6, 0.4 };
+        private static readonly double[] OpacityLevels = { 1.0, 0.9, 0.8, 0.7, 0.6, 0.4, 0.3, 0.2, 0.1, 0.0 };
 
         private readonly AppSettings _settings;
         private readonly ChimePlayer _chime = new ChimePlayer();

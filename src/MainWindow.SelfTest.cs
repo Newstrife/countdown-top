@@ -242,6 +242,14 @@ namespace CountdownTop
                 SetOpacity(0.4);
                 await Task.Delay(300);
                 CaptureOverCheckerboard(outDir, "11-bg-opacity40.png");
+
+                SetOpacity(0.0);
+                Check("0% 时背景完全透明", ((SolidColorBrush)_rootBorder.Background).Color.A == 0
+                    && ((SolidColorBrush)_rootBorder.BorderBrush).Color.A == 0);
+                Check("0% 时时间数字仍不透明", _timeText.Opacity == 1.0
+                    && ((SolidColorBrush)_timeText.Foreground).Color.A == 255);
+                await Task.Delay(300);
+                CaptureOverCheckerboard(outDir, "12-bg-opacity0.png");
                 SetOpacity(1.0);
                 Check("恢复 100% 后背景还原", ((SolidColorBrush)_rootBorder.Background).Color == _bgNormalColor);
 
@@ -256,6 +264,14 @@ namespace CountdownTop
                 await Task.Delay(400);
                 CaptureSubPopup(menu, outDir, "10-menu-size.png");
                 sizeMenu.IsSubmenuOpen = false;
+
+                MenuItem opacityMenu = FindMenuItem(menu, "背景不透明度");
+                Check("不透明度菜单共 10 档", opacityMenu != null && opacityMenu.Items.Count == 10,
+                    opacityMenu == null ? "null" : opacityMenu.Items.Count.ToString());
+                opacityMenu.IsSubmenuOpen = true;
+                await Task.Delay(400);
+                CaptureSubPopup(menu, outDir, "13-menu-opacity.png");
+                opacityMenu.IsSubmenuOpen = false;
                 menu.IsOpen = false;
                 await Task.Delay(200);
                 Check("右键菜单可关闭", !menu.IsOpen);
@@ -326,6 +342,9 @@ namespace CountdownTop
                     && Math.Abs(reloaded.Left - 123.5) < 0.001 && Math.Abs(reloaded.Top - 67.25) < 0.001
                     && reloaded.Topmost && reloaded.Sound,
                     "duration=" + reloaded.DurationSeconds + " opacity=" + reloaded.Opacity + " left=" + reloaded.Left);
+                SetOpacity(0.0);
+                Check("0% 能保存并读回", Math.Abs(AppSettings.Load().Opacity) < 0.001);
+                SetOpacity(1.0);
 
                 Log(string.Format("=== done: {0} passed, {1} failed ===", _selfTestPassed, _selfTestFailed));
 

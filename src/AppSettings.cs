@@ -184,7 +184,7 @@ namespace CountdownTop
         {
             if (DurationSeconds < 1) DurationSeconds = 1;
             if (DurationSeconds > MaxDurationSeconds) DurationSeconds = MaxDurationSeconds;
-            if (double.IsNaN(Opacity) || Opacity < 0.2 || Opacity > 1.0) Opacity = 1.0;
+            if (double.IsNaN(Opacity) || Opacity < 0.0 || Opacity > 1.0) Opacity = 1.0;
             if (double.IsNaN(Scale) || Scale < 0.5 || Scale > 3.0) Scale = 1.0;
             if (double.IsInfinity(Left)) Left = double.NaN;
             if (double.IsInfinity(Top)) Top = double.NaN;
